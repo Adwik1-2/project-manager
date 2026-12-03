@@ -21,11 +21,7 @@ const registerUser = async (req, res) => {
             return res.status(400).json({ message: 'User already exists' });
         }        //for role
         let role = 'member';
-        console.log('ManagerInviteToken:', ManagerInviteToken);
-        console.log('SupervisorInviteToken:', SupervisorInviteToken);
-        console.log('Expected Manager Token:', process.env.Manager_INVITE_TOKEN);
-        console.log('Expected Supervisor Token:', process.env.SUPERVISOR_INVITE_TOKEN);
-        
+
         // Check for invalid tokens
         if (SupervisorInviteToken && SupervisorInviteToken !== process.env.SUPERVISOR_INVITE_TOKEN) {
             return res.status(400).json({ message: 'Invalid Supervisor invite token' });

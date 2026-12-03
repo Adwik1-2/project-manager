@@ -189,3 +189,6 @@ temp/
 *.njsproj
 *.sln
 *.sw?
+
+# local test credentials
+users.txt
